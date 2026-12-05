@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARLIGHT — Deep Survey</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">FARLIGHT <span>— Deep Survey</span></div>
+    <div class="meters">
+      <div class="meter">
+        <label>FUEL</label>
+        <div class="bar"><div id="fuel-bar" class="bar-fill" style="width:100%"></div></div>
+        <span id="fuel-text">100 / 100</span>
+      </div>
+      <div class="meter">
+        <label>HULL</label>
+        <div class="bar"><div id="hull-bar" class="bar-fill hull" style="width:100%"></div></div>
+        <span id="hull-text">100 / 100</span>
+      </div>
+      <div class="meter credits">
+        <label>CREDITS</label>
+        <span id="credits-text" class="big">0 cr</span>
+      </div>
+      <div class="meter">
+        <label>MISSION CLOCK</label>
+        <span id="clock-text" class="big">Sol 1 — 00:00</span>
+      </div>
+      <div class="meter">
+        <label>SURVEYED</label>
+        <span id="scanned-text" class="big">0 / 20 surveyed</span>
+      </div>
+    </div>
+  </header>
+  <div id="banner" class="banner"></div>
+
+  <div id="middle">
+    <div id="stage">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="title-screen" class="screen">
+        <h1>FARLIGHT</h1>
+        <p class="tagline">Deep Survey — a 10-sol charter in the Ember sector</p>
+        <p class="brief">Pilot the surveyor <b>Farlight</b>. Scan planets, anomalies and ruins,
+          bank survey credits, and mind your fuel and the clock. The deep field pays best —
+          but it is a long burn home. Scoop fuel from Ember Prime if you dare, refuel at depots,
+          and dodge the asteroids.</p>
+        <ul class="controls">
+          <li><b>WASD / arrows</b> — thrust (burns fuel)</li>
+          <li><b>Click the map</b> — autopilot waypoint</li>
+          <li><b>E or SCAN</b> — survey a body in range</li>
+          <li><b>Space</b> — brake &nbsp;·&nbsp; <b>P</b> — pause &nbsp;·&nbsp; <b>R</b> — rescue when stranded</li>
+        </ul>
+        <button id="start-button" class="primary">BEGIN THE CHARTER</button>
+        <p class="goal">Charter target: <b>1,500 cr</b> in 10 sols. Sector total: 4,090 cr.</p>
+      </div>
+
+      <div id="pause-screen" class="screen hidden">
+        <h1>PAUSED</h1>
+        <p class="brief">The Farlight holds station. Fuel is not burning while you think.</p>
+        <button id="resume-button" class="primary">RESUME</button>
+        <button id="restart-button" class="ghost">RESTART CHARTER</button>
+        <button id="pause-quit" class="ghost">ABANDON CHARTER</button>
+      </div>
+
+      <div id="debrief-screen" class="screen hidden">
+        <h1 id="debrief-title">MISSION COMPLETE</h1>
+        <p id="debrief-rating" class="rating"></p>
+        <div id="debrief-stats" class="stats"></div>
+        <h2>Survey log — what was found</h2>
+        <ul id="debrief-discoveries" class="discoveries"></ul>
+        <button id="debrief-again" class="primary">FLY AGAIN</button>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div class="panel">
+        <h2>SURVEY LOG</h2>
+        <ul id="log-list"></ul>
+      </div>
+      <button id="scan-button" class="primary scan" disabled>SCAN — FLY TO A BODY</button>
+      <div class="panel hints">
+        <h2>FIELD NOTES</h2>
+        <ul>
+          <li>Scan range is the amber ring around your ship.</li>
+          <li>Anomalies reveal hidden deep-field sites.</li>
+          <li>Derelicts carry salvageable fuel.</li>
+          <li>Ember Prime scoops fuel — and cooks hull.</li>
+          <li>Depots sell fuel: 0.4 cr per unit.</li>
+          <li>Out of fuel? Press R — rescue costs 150 cr and 1 sol.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="bottombar">
+    WASD / arrows thrust · click map to autopilot · E scan · Space brake · P pause · R rescue
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

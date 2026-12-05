@@ -1,0 +1,85 @@
+/* FARLIGHT — Deep Survey: the interface fits the fiction — dark space,
+   teal survey readouts, amber warnings. No external fonts or images. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #04060f;
+  color: #d7f3ee;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+#topbar {
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #071224, #0a1f33);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.35);
+}
+.brand { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #5eead4; white-space: nowrap; }
+.brand span { font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #8fb8b2; }
+.meters { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+.meter { display: flex; align-items: center; gap: 8px; }
+.meter label { font-size: 11px; letter-spacing: 1.5px; color: #8fb8b2; }
+.meter .big { font-size: 16px; font-weight: 700; color: #fde68a; white-space: nowrap; }
+.bar { width: 110px; height: 12px; background: #12233d; border: 1px solid rgba(94,234,212,0.35); border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #2dd4bf, #5eead4); transition: width 0.2s; }
+.bar-fill.hull { background: linear-gradient(90deg, #38bdf8, #7dd3fc); }
+.bar-fill.low { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+.meter span { font-size: 12px; color: #d7f3ee; white-space: nowrap; }
+
+.banner { min-height: 26px; padding: 3px 18px; font-size: 13px; font-weight: 600; color: #a7f3d0; background: transparent; }
+.banner.warn { color: #fde68a; background: rgba(251, 191, 36, 0.12); }
+.banner.danger { color: #fecdd3; background: rgba(244, 63, 94, 0.18); }
+
+#middle { flex: 1; display: flex; min-height: 0; }
+#stage { position: relative; flex: 1; min-width: 0; }
+#game-canvas { display: block; width: 100%; height: 100%; background: #050914; }
+
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(3, 7, 18, 0.72); padding: 30px; gap: 14px;
+}
+.screen.hidden { display: none; }
+.screen h1 { font-size: 54px; letter-spacing: 10px; color: #5eead4; text-shadow: 0 0 30px rgba(94,234,212,0.5); }
+.screen h2 { font-size: 15px; letter-spacing: 2px; color: #8fb8b2; margin-top: 8px; }
+.tagline { font-size: 17px; color: #fde68a; }
+.brief { max-width: 620px; font-size: 15px; line-height: 1.6; color: #d7f3ee; }
+.controls { list-style: none; font-size: 14px; line-height: 1.9; color: #a7f3d0; }
+.controls b { color: #ffffff; }
+.goal { font-size: 14px; color: #8fb8b2; }
+.rating { font-size: 19px; font-weight: 700; color: #fde68a; }
+.stats { font-size: 16px; line-height: 1.9; color: #d7f3ee; background: rgba(8,18,38,0.8);
+  border: 1px solid rgba(94,234,212,0.35); border-radius: 8px; padding: 12px 26px; }
+.stats b { color: #fde68a; }
+.discoveries { list-style: none; font-size: 14px; line-height: 1.8; color: #a7f3d0; max-height: 180px; overflow-y: auto; }
+
+button { font-family: inherit; cursor: pointer; border-radius: 8px; border: 1px solid transparent; }
+button.primary {
+  padding: 12px 30px; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+  color: #04211c; background: #5eead4;
+}
+button.primary:hover { background: #7df0de; }
+button.primary:disabled { background: #334155; color: #94a3b8; cursor: default; }
+button.ghost { padding: 10px 22px; font-size: 14px; color: #d7f3ee; background: transparent; border-color: rgba(94,234,212,0.4); }
+
+#sidebar {
+  width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 10px; background: #071224; border-left: 1px solid rgba(94, 234, 212, 0.35);
+}
+.panel { background: rgba(8, 18, 38, 0.82); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 8px; padding: 10px 12px; }
+.panel h2 { font-size: 12px; letter-spacing: 2px; color: #5eead4; margin-bottom: 8px; }
+.panel:first-child { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#log-list { list-style: none; font-size: 12.5px; line-height: 1.5; overflow-y: auto; flex: 1; }
+#log-list li { padding: 4px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); color: #cbd5e1; }
+#log-list li.log-find { color: #5eead4; }
+#log-list li.log-warn { color: #fda4af; }
+#scan-button { width: 100%; padding: 14px; font-size: 15px; }
+.hints ul { list-style: none; font-size: 12.5px; line-height: 1.7; color: #8fb8b2; }
+.hints li::before { content: "▸ "; color: #5eead4; }
+
+#bottombar {
+  padding: 7px 18px; font-size: 12px; letter-spacing: 0.5px; color: #8fb8b2;
+  background: #071224; border-top: 1px solid rgba(94, 234, 212, 0.25);
+}
